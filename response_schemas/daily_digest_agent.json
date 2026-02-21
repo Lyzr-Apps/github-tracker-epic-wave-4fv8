@@ -1,0 +1,51 @@
+{
+  "agent_name": "Daily Digest Agent",
+  "agent_id": "6999e2d6766eae71f9d24870",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "digest_date": "string",
+    "email_sent": "boolean",
+    "recipient": "string",
+    "subject": "string",
+    "sections": {
+      "overdue_tasks": {
+        "type": "array",
+        "items": {
+          "title": "string",
+          "repo": "string",
+          "days_overdue": "number",
+          "priority": "string"
+        }
+      },
+      "due_today": {
+        "type": "array",
+        "items": {
+          "title": "string",
+          "repo": "string",
+          "priority": "string"
+        }
+      },
+      "upcoming_this_week": {
+        "type": "array",
+        "items": {
+          "title": "string",
+          "repo": "string",
+          "deadline": "string",
+          "days_remaining": "number",
+          "priority": "string"
+        }
+      },
+      "blockers": {
+        "type": "array",
+        "items": {
+          "title": "string",
+          "repo": "string",
+          "description": "string"
+        }
+      }
+    },
+    "total_items_covered": "number"
+  }
+}

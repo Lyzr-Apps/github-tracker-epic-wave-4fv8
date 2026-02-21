@@ -1,0 +1,104 @@
+{
+  "agent_name": "GitHub Monitor & Task Agent",
+  "agent_id": "6999e2d5793564beb34c23ec",
+  "description": "Connects to GitHub to fetch issues, pull requests, and milestones from configured repos. Categorizes all tasks by time-based urgency (deadline proximity) into Critical, High, Medium, Low priority levels and structures the data for display as a task board.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "tasks": [
+      {
+        "id": "string",
+        "title": "string",
+        "repo": "string",
+        "type": "string",
+        "priority": "string",
+        "assignee": "string",
+        "deadline": "string",
+        "days_remaining": "number",
+        "milestone": "string",
+        "state": "string",
+        "url": "string"
+      }
+    ],
+    "milestones": [
+      {
+        "name": "string",
+        "repo": "string",
+        "due_date": "string",
+        "open_issues": "number",
+        "closed_issues": "number",
+        "progress_percent": "number"
+      }
+    ],
+    "pull_requests": [
+      {
+        "id": "string",
+        "title": "string",
+        "repo": "string",
+        "author": "string",
+        "state": "string",
+        "created_at": "string",
+        "url": "string"
+      }
+    ],
+    "summary": {
+      "total_tasks": "number",
+      "critical_count": "number",
+      "high_count": "number",
+      "medium_count": "number",
+      "low_count": "number",
+      "open_prs": "number",
+      "milestones_due_this_week": "number",
+      "last_synced": "string"
+    }
+  },
+  "example_response": {
+    "tasks": [
+      {
+        "id": "sample string",
+        "title": "sample string",
+        "repo": "sample string",
+        "type": "sample string",
+        "priority": "sample string",
+        "assignee": "sample string",
+        "deadline": "sample string",
+        "days_remaining": 0,
+        "milestone": "sample string",
+        "state": "sample string",
+        "url": "sample string"
+      }
+    ],
+    "milestones": [
+      {
+        "name": "sample string",
+        "repo": "sample string",
+        "due_date": "sample string",
+        "open_issues": 0,
+        "closed_issues": 0,
+        "progress_percent": 0
+      }
+    ],
+    "pull_requests": [
+      {
+        "id": "sample string",
+        "title": "sample string",
+        "repo": "sample string",
+        "author": "sample string",
+        "state": "sample string",
+        "created_at": "sample string",
+        "url": "sample string"
+      }
+    ],
+    "summary": {
+      "total_tasks": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "medium_count": 0,
+      "low_count": 0,
+      "open_prs": 0,
+      "milestones_due_this_week": 0,
+      "last_synced": "sample string"
+    }
+  }
+}

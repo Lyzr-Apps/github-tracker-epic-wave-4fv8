@@ -1,0 +1,58 @@
+{
+  "agent_name": "GitHub Monitor & Task Agent",
+  "agent_id": "6999e2d5793564beb34c23ec",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "tasks": {
+      "type": "array",
+      "items": {
+        "id": "string",
+        "title": "string",
+        "repo": "string",
+        "type": "string",
+        "priority": "string",
+        "assignee": "string",
+        "deadline": "string",
+        "days_remaining": "number",
+        "milestone": "string",
+        "state": "string",
+        "url": "string"
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "name": "string",
+        "repo": "string",
+        "due_date": "string",
+        "open_issues": "number",
+        "closed_issues": "number",
+        "progress_percent": "number"
+      }
+    },
+    "pull_requests": {
+      "type": "array",
+      "items": {
+        "id": "string",
+        "title": "string",
+        "repo": "string",
+        "author": "string",
+        "state": "string",
+        "created_at": "string",
+        "url": "string"
+      }
+    },
+    "summary": {
+      "total_tasks": "number",
+      "critical_count": "number",
+      "high_count": "number",
+      "medium_count": "number",
+      "low_count": "number",
+      "open_prs": "number",
+      "milestones_due_this_week": "number",
+      "last_synced": "string"
+    }
+  }
+}

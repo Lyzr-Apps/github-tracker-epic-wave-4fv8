@@ -1,0 +1,88 @@
+{
+  "agent_name": "Daily Digest Agent",
+  "agent_id": "6999e2d6766eae71f9d24870",
+  "description": "Compiles upcoming deadlines, overdue items, and blockers from the latest task data into a concise daily digest email. Sends the digest to the user's configured email via Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "digest_date": "string",
+    "email_sent": "boolean",
+    "recipient": "string",
+    "subject": "string",
+    "sections": {
+      "overdue_tasks": [
+        {
+          "title": "string",
+          "repo": "string",
+          "days_overdue": "number",
+          "priority": "string"
+        }
+      ],
+      "due_today": [
+        {
+          "title": "string",
+          "repo": "string",
+          "priority": "string"
+        }
+      ],
+      "upcoming_this_week": [
+        {
+          "title": "string",
+          "repo": "string",
+          "deadline": "string",
+          "days_remaining": "number",
+          "priority": "string"
+        }
+      ],
+      "blockers": [
+        {
+          "title": "string",
+          "repo": "string",
+          "description": "string"
+        }
+      ]
+    },
+    "total_items_covered": "number"
+  },
+  "example_response": {
+    "digest_date": "sample string",
+    "email_sent": false,
+    "recipient": "sample string",
+    "subject": "sample string",
+    "sections": {
+      "overdue_tasks": [
+        {
+          "title": "sample string",
+          "repo": "sample string",
+          "days_overdue": 0,
+          "priority": "sample string"
+        }
+      ],
+      "due_today": [
+        {
+          "title": "sample string",
+          "repo": "sample string",
+          "priority": "sample string"
+        }
+      ],
+      "upcoming_this_week": [
+        {
+          "title": "sample string",
+          "repo": "sample string",
+          "deadline": "sample string",
+          "days_remaining": 0,
+          "priority": "sample string"
+        }
+      ],
+      "blockers": [
+        {
+          "title": "sample string",
+          "repo": "sample string",
+          "description": "sample string"
+        }
+      ]
+    },
+    "total_items_covered": 0
+  }
+}

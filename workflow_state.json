@@ -1,0 +1,87 @@
+{
+  "project_name": "DevTrack - GitHub Project Manager for Student Entrepreneurs",
+  "pattern": "multiple_independent",
+  "agents": [
+    {
+      "agent_id": "6999e2d5793564beb34c23ec",
+      "name": "GitHub Monitor & Task Agent",
+      "type": "independent",
+      "description": "Connects to GitHub to fetch issues, pull requests, and milestones from configured repos. Categorizes all tasks by time-based urgency into Critical, High, Medium, Low priority levels.",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GITHUB_CREATE_AN_ISSUE", "GITHUB_CREATE_AN_ISSUE_COMMENT"],
+      "trigger": "manual",
+      "has_schedule": false,
+      "image_output": false,
+      "voice_output": false,
+      "file_output": false
+    },
+    {
+      "agent_id": "6999e2d6766eae71f9d24870",
+      "name": "Daily Digest Agent",
+      "type": "independent",
+      "description": "Compiles upcoming deadlines, overdue items, and blockers from the latest task data into a concise daily digest email via Gmail.",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "trigger": "scheduled",
+      "has_schedule": true,
+      "schedule_id": "6999e2e2399dfadeac37f9a8",
+      "cron_expression": "0 8 * * *",
+      "timezone": "America/New_York",
+      "schedule_description": "Daily at 8:00 AM ET",
+      "next_run": "2026-02-22T08:00:00-05:00",
+      "image_output": false,
+      "voice_output": false,
+      "file_output": false
+    },
+    {
+      "agent_id": "6999e2d7324628f3ee066fd0",
+      "name": "Weekly Report Agent",
+      "type": "independent",
+      "description": "Generates a comprehensive weekly progress summary including milestone completion rates, tasks closed vs. opened, PR merge stats, and priority distribution trends via Gmail.",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "trigger": "scheduled",
+      "has_schedule": true,
+      "schedule_id": "6999e2e3399dfadeac37f9a9",
+      "cron_expression": "0 9 * * 1",
+      "timezone": "America/New_York",
+      "schedule_description": "Every Monday at 9:00 AM ET",
+      "next_run": "2026-02-23T09:00:00-05:00",
+      "image_output": false,
+      "voice_output": false,
+      "file_output": false
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "6999e2e2399dfadeac37f9a8",
+      "agent_id": "6999e2d6766eae71f9d24870",
+      "agent_name": "Daily Digest Agent",
+      "cron_expression": "0 8 * * *",
+      "timezone": "America/New_York",
+      "description": "Daily at 8:00 AM ET",
+      "is_active": true,
+      "next_run": "2026-02-22T08:00:00-05:00"
+    },
+    {
+      "schedule_id": "6999e2e3399dfadeac37f9a9",
+      "agent_id": "6999e2d7324628f3ee066fd0",
+      "agent_name": "Weekly Report Agent",
+      "cron_expression": "0 9 * * 1",
+      "timezone": "America/New_York",
+      "description": "Every Monday at 9:00 AM ET",
+      "is_active": true,
+      "next_run": "2026-02-23T09:00:00-05:00"
+    }
+  ],
+  "created_at": "2026-02-21T16:52:50Z"
+}

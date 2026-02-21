@@ -1,0 +1,78 @@
+{
+  "agent_name": "Weekly Report Agent",
+  "agent_id": "6999e2d7324628f3ee066fd0",
+  "description": "Generates a comprehensive weekly progress summary including milestone completion rates, tasks closed vs. opened, PR merge stats, and priority distribution trends. Sends the report via Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_date": "string",
+    "week_range": "string",
+    "email_sent": "boolean",
+    "recipient": "string",
+    "subject": "string",
+    "metrics": {
+      "tasks_opened": "number",
+      "tasks_closed": "number",
+      "prs_merged": "number",
+      "prs_opened": "number",
+      "completion_rate": "number",
+      "priority_distribution": {
+        "critical": "number",
+        "high": "number",
+        "medium": "number",
+        "low": "number"
+      }
+    },
+    "milestone_progress": [
+      {
+        "name": "string",
+        "repo": "string",
+        "progress_percent": "number",
+        "tasks_remaining": "number",
+        "due_date": "string"
+      }
+    ],
+    "highlights": [
+      "string"
+    ],
+    "recommendations": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "report_date": "sample string",
+    "week_range": "sample string",
+    "email_sent": false,
+    "recipient": "sample string",
+    "subject": "sample string",
+    "metrics": {
+      "tasks_opened": 0,
+      "tasks_closed": 0,
+      "prs_merged": 0,
+      "prs_opened": 0,
+      "completion_rate": 0,
+      "priority_distribution": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      }
+    },
+    "milestone_progress": [
+      {
+        "name": "sample string",
+        "repo": "sample string",
+        "progress_percent": 0,
+        "tasks_remaining": 0,
+        "due_date": "sample string"
+      }
+    ],
+    "highlights": [
+      "sample string"
+    ],
+    "recommendations": [
+      "sample string"
+    ]
+  }
+}

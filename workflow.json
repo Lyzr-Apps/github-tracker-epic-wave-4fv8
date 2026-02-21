@@ -1,0 +1,64 @@
+{
+  "name": "DevTrack - GitHub Project Manager for Student Entrepreneurs",
+  "description": "Multiple independent agents for GitHub project monitoring, daily digests, and weekly reports",
+  "pattern": "multiple_independent",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "github_monitor_agent",
+      "type": "Agent",
+      "label": "GitHub Monitor & Task Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999e2d5793564beb34c23ec"
+    },
+    {
+      "id": "daily_digest_agent",
+      "type": "Agent",
+      "label": "Daily Digest Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999e2d6766eae71f9d24870"
+    },
+    {
+      "id": "weekly_report_agent",
+      "type": "Agent",
+      "label": "Weekly Report Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999e2d7324628f3ee066fd0"
+    },
+    {
+      "id": "daily_scheduler",
+      "type": "Scheduler",
+      "label": "Scheduled: Daily at 8:00 AM",
+      "nodeCategory": "conditional",
+      "schedule_id": "6999e2e2399dfadeac37f9a8"
+    },
+    {
+      "id": "weekly_scheduler",
+      "type": "Scheduler",
+      "label": "Scheduled: Every Monday at 9:00 AM",
+      "nodeCategory": "conditional",
+      "schedule_id": "6999e2e3399dfadeac37f9a9"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "github_monitor_agent" },
+    { "source": "input_node", "target": "daily_digest_agent" },
+    { "source": "input_node", "target": "weekly_report_agent" },
+    { "source": "github_monitor_agent", "target": "output_node" },
+    { "source": "daily_scheduler", "target": "daily_digest_agent" },
+    { "source": "daily_digest_agent", "target": "output_node" },
+    { "source": "weekly_scheduler", "target": "weekly_report_agent" },
+    { "source": "weekly_report_agent", "target": "output_node" }
+  ]
+}

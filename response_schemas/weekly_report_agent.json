@@ -1,0 +1,45 @@
+{
+  "agent_name": "Weekly Report Agent",
+  "agent_id": "6999e2d7324628f3ee066fd0",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "report_date": "string",
+    "week_range": "string",
+    "email_sent": "boolean",
+    "recipient": "string",
+    "subject": "string",
+    "metrics": {
+      "tasks_opened": "number",
+      "tasks_closed": "number",
+      "prs_merged": "number",
+      "prs_opened": "number",
+      "completion_rate": "number",
+      "priority_distribution": {
+        "critical": "number",
+        "high": "number",
+        "medium": "number",
+        "low": "number"
+      }
+    },
+    "milestone_progress": {
+      "type": "array",
+      "items": {
+        "name": "string",
+        "repo": "string",
+        "progress_percent": "number",
+        "tasks_remaining": "number",
+        "due_date": "string"
+      }
+    },
+    "highlights": {
+      "type": "array",
+      "items": "string"
+    },
+    "recommendations": {
+      "type": "array",
+      "items": "string"
+    }
+  }
+}
